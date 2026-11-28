@@ -1,12 +1,13 @@
 
-from flask import Flask, render_template, request, flash
+from flask import Flask, render_template, request, flash, send_from_directory
 import secrets
 import re
 
 app = Flask(__name__)
 app.secret_key = "generator-kode-diskon-kelompok-16"
-
-
+@app.route("/style.css")
+def serve_css():
+    return send_from_directory("public", "style.css")
 # =========================================================
 # KONFIGURASI METODE MODULO
 # =========================================================
