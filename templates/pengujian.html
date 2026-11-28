@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pengujian Sistem | Generator Kode Diskon</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .testing-page {
+            min-height: 100vh;
+            background: #f5f7fb;
+        }
+
+        .testing-header {
+            background: linear-gradient(120deg, #101d36, #203f6b);
+            color: white;
+            padding: 55px 0;
+        }
+
+        .testing-header h1 {
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .testing-header p {
+            color: #cbd5e1;
+            max-width: 700px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #bfdbfe;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .back-link:hover {
+            color: white;
+        }
+
+        .testing-main {
+            padding: 55px 0 75px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .summary-card span {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .summary-card strong {
+            display: block;
+            color: #101d36;
+            font-size: 27px;
+        }
+
+        .summary-card.success strong {
+            color: #15803d;
+        }
+
+        .summary-card.danger strong {
+            color: #dc2626;
+        }
+
+        .testing-panel {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 35px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            color: #101d36;
+            font-size: 21px;
+        }
+
+        .method-label {
+            background: #eff6ff;
+            color: #2563eb;
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .testing-description {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .testing-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+            font-size: 13px;
+        }
+
+        .testing-table th {
+            background: #f1f5f9;
+            color: #334155;
+            text-align: left;
+            padding: 14px 12px;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .testing-table td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .testing-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .testing-table code {
+            color: #1d4ed8;
+            font-size: 12px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .category-label {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #f1f5f9;
+            color: #475569;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-label {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-valid {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .status-invalid {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .status-success {
+            color: #15803d;
+            background: #dcfce7;
+        }
+
+        .status-failed {
+            color: #b91c1c;
+            background: #fee2e2;
+        }
+
+        .result-explanation {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 9px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .result-explanation strong {
+            color: #101d36;
+        }
+
+        .testing-conclusion {
+            padding: 25px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 13px;
+            margin-top: 10px;
+        }
+
+        .testing-conclusion h3 {
+            color: #1e40af;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+        .testing-conclusion p {
+            color: #334155;
+            font-size: 13px;
+        }
+
+        .testing-actions {
+            display: flex;
+            justify-content: center;
+            margin-top: 35px;
+        }
+
+        .testing-actions a {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 9px;
+            background: #2563eb;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .testing-actions a:hover {
+            background: #1d4ed8;
+        }
+
+        @media (max-width: 750px) {
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .testing-header h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .summary-grid {
+                gap: 10px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+
+            .summary-card strong {
+                font-size: 22px;
+            }
+
+            .testing-panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="testing-page">
+
+    <!-- HEADER -->
+    <header class="testing-header">
+        <div class="container">
+
+            <a href="{{ url_for('index') }}" class="back-link">
+                ← Kembali ke Halaman Utama
+            </a>
+
+            <h1>Pengujian Sistem</h1>
+
+            <p>
+                Halaman ini menampilkan hasil pengujian terhadap 20 skenario
+                kode diskon menggunakan metode Modulo 10 dan Modulo 11.
+                Pengujian dilakukan untuk mengetahui kemampuan sistem dalam
+                mengenali kode yang valid maupun kode yang mengalami perubahan.
+            </p>
+
+        </div>
+    </header>
+
+
+    <main class="testing-main">
+        <div class="container">
+
+            <!-- =========================================
+                 HASIL PENGUJIAN MODULO 10
+            ========================================== -->
+
+            <section class="testing-panel">
+
+                <div class="panel-heading">
+                    <h2>Hasil Pengujian Modulo 10</h2>
+
+                    <span class="method-label">
+                        METODE MODULO 10
+                    </span>
+                </div>
+
+                <p class="testing-description">
+                    Hasil pengujian 20 skenario menggunakan perhitungan
+                    Modulo 10.
+                </p>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total Pengujian</span>
+                        <strong>{{ hasil_modulo_10.total }}</strong>
+                    </div>
+
+                    <div class="summary-card success">
+                        <span>Pengujian Berhasil</span>
+                        <strong>{{ hasil_modulo_10.berhasil }}</strong>
+                    </div>
+
+                    <div class="summary-card danger">
+                        <span>Pengujian Gagal</span>
+                        <strong>{{ hasil_modulo_10.gagal }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Tingkat Keberhasilan</span>
+                        <strong>{{ hasil_modulo_10.persentase }}%</strong>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="testing-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Kategori</th>
+                                <th>Kode Diskon</th>
+                                <th>Hasil Sistem</th>
+                                <th>Hasil Harapan</th>
+                                <th>Status Pengujian</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in hasil_modulo_10.data %}
+
+                            <tr>
+
+                                <td>{{ item.nomor }}</td>
+
+                                <td>
+                                    <span class="category-label">
+                                        {{ item.kategori }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <code>{{ item.kode }}</code>
+                                </td>
+
+                                <td>
+                                    {% if item.hasil_sistem == "Valid" %}
+                                        <span class="status-label status-valid">
+                                            Valid
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-invalid">
+                                            Tidak Valid
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.hasil_harapan == "Valid" %}
+                                        <span class="status-label status-valid">
+                                            Valid
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-invalid">
+                                            Tidak Valid
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.status_pengujian == "Sesuai" %}
+                                        <span class="status-label status-success">
+                                            Sesuai
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-failed">
+                                            Tidak Sesuai
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    Belum terdapat data pengujian.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="result-explanation">
+                    <strong>Keterangan:</strong>
+                    Hasil Sistem menunjukkan keputusan validasi dari program.
+                    Hasil Harapan merupakan hasil yang seharusnya diperoleh.
+                    Status Pengujian menunjukkan kesesuaian antara kedua hasil.
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 HASIL PENGUJIAN MODULO 11
+            ========================================== -->
+
+            <section class="testing-panel">
+
+                <div class="panel-heading">
+                    <h2>Hasil Pengujian Modulo 11</h2>
+
+                    <span class="method-label">
+                        METODE MODULO 11
+                    </span>
+                </div>
+
+                <p class="testing-description">
+                    Hasil pengujian 20 skenario menggunakan perhitungan
+                    Modulo 11.
+                </p>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <span>Total Pengujian</span>
+                        <strong>{{ hasil_modulo_11.total }}</strong>
+                    </div>
+
+                    <div class="summary-card success">
+                        <span>Pengujian Berhasil</span>
+                        <strong>{{ hasil_modulo_11.berhasil }}</strong>
+                    </div>
+
+                    <div class="summary-card danger">
+                        <span>Pengujian Gagal</span>
+                        <strong>{{ hasil_modulo_11.gagal }}</strong>
+                    </div>
+
+                    <div class="summary-card">
+                        <span>Tingkat Keberhasilan</span>
+                        <strong>{{ hasil_modulo_11.persentase }}%</strong>
+                    </div>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="testing-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Kategori</th>
+                                <th>Kode Diskon</th>
+                                <th>Hasil Sistem</th>
+                                <th>Hasil Harapan</th>
+                                <th>Status Pengujian</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in hasil_modulo_11.data %}
+
+                            <tr>
+
+                                <td>{{ item.nomor }}</td>
+
+                                <td>
+                                    <span class="category-label">
+                                        {{ item.kategori }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <code>{{ item.kode }}</code>
+                                </td>
+
+                                <td>
+                                    {% if item.hasil_sistem == "Valid" %}
+                                        <span class="status-label status-valid">
+                                            Valid
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-invalid">
+                                            Tidak Valid
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.hasil_harapan == "Valid" %}
+                                        <span class="status-label status-valid">
+                                            Valid
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-invalid">
+                                            Tidak Valid
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.status_pengujian == "Sesuai" %}
+                                        <span class="status-label status-success">
+                                            Sesuai
+                                        </span>
+                                    {% else %}
+                                        <span class="status-label status-failed">
+                                            Tidak Sesuai
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                            {% else %}
+
+                            <tr>
+                                <td colspan="6">
+                                    Belum terdapat data pengujian.
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="result-explanation">
+                    <strong>Keterangan:</strong>
+                    Hasil Sistem menunjukkan keputusan validasi dari program.
+                    Hasil Harapan merupakan hasil yang seharusnya diperoleh.
+                    Status Pengujian menunjukkan kesesuaian antara kedua hasil.
+                </div>
+
+            </section>
+
+
+            <!-- =========================================
+                 KESIMPULAN
+            ========================================== -->
+
+            <section class="testing-conclusion">
+
+                <h3>Kesimpulan Pengujian</h3>
+
+                <p>
+                    Pengujian dilakukan untuk mengevaluasi kemampuan metode
+                    Modulo 10 dan Modulo 11 dalam memvalidasi kode diskon.
+                    Setiap skenario membandingkan hasil validasi sistem
+                    dengan hasil yang diharapkan. Pengujian dinyatakan
+                    berhasil apabila kedua hasil tersebut sesuai.
+                </p>
+
+            </section>
+
+
+            <!-- KEMBALI KE HALAMAN UTAMA -->
+
+            <div class="testing-actions">
+
+                <a href="{{ url_for('index') }}">
+                    Kembali ke Generator Kode Diskon
+                </a>
+
+            </div>
+
+        </div>
+    </main>
+
+</div>
+
+</body>
+</html>
